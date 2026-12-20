@@ -25,8 +25,8 @@ for (const viewport of viewports) {
     expect(projectColumns).toBe(viewport.width > 1024 ? 3 : 1);
     expect(await page.locator('main > section').evaluateAll(elements => elements.map(element => element.id))).toEqual(['about', 'experience', 'projects', 'tools']);
     await expect(page.locator('.experience-empty')).toHaveCount(0);
-    await expect(page.locator('.job h3')).toHaveText(['Secure Line Marketing', 'Smith Brothers Media', 'Digital Feet Corporation']);
-    await expect(page.locator('.job-highlights li')).toHaveCount(10);
+    await expect(page.locator('.job h3')).toHaveText(['Eva’s Ridge Enterprises', 'Secure Line Marketing', 'Smith Brothers Media', 'Digital Feet Corporation']);
+    await expect(page.locator('.job-highlights li')).toHaveCount(14);
     await expect(page.locator('.portrait img')).toHaveAttribute('alt', /Christian Baloncio/);
     await page.locator('.portrait img').evaluate((image: HTMLImageElement) => image.decode());
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(viewport.width);
@@ -84,6 +84,23 @@ for (const viewport of viewports) {
     expect(errors).toEqual([]);
   });
 }
+
+test('Eva’s Ridge experience shows the job details, contributions, and company icon', async ({ page }) => {
+  await page.goto('/#experience');
+  const job = page.locator('.job').filter({ has: page.getByRole('heading', { name: 'Eva’s Ridge Enterprises', exact: true }) });
+  await expect(job.getByRole('heading', { name: 'Full Stack Developer and Automation Specialist' })).toBeVisible();
+  await expect(job.getByText('Mar 2026 – Dec 2026', { exact: true })).toBeVisible();
+  await expect(job.locator('.job-meta')).toHaveText('Australia · Contractor');
+  await expect(job.getByRole('listitem')).toHaveText([
+    /Power Automate.*SharePoint list.*single source of truth/,
+    /custom application.*intake workflow/,
+    /Migrated.*websites.*previous server.*new hosting environment/,
+    /subscription email system.*without relying on a marketing automation platform/,
+  ]);
+  const icon = job.locator('.company-icon img');
+  await icon.scrollIntoViewIfNeeded();
+  await expect.poll(() => icon.evaluate((image: HTMLImageElement) => image.naturalWidth)).toBe(160);
+});
 
 for (const scheme of ['light', 'dark'] as const) {
   test(`approved dark shell stays consistent with ${scheme} system preference`, async ({ page }) => {

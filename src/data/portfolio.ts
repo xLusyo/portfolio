@@ -7,9 +7,9 @@ interface Experience {
 	logo: string;
 	role: string;
 	period: string;
-	location: string;
-	employmentType: string;
-	highlights: string[];
+	location?: string;
+	employmentType?: string;
+	highlights?: string[];
 }
 
 interface ToolGroup {
@@ -41,11 +41,25 @@ export const portfolio = {
 	],
 	experience: [
 		{
+			employer: 'Eva’s Ridge Enterprises',
+			logo: '/assets/icons/evasridgeenterprises.com.au-160x160.png',
+			role: 'Full Stack Developer and Automation Specialist',
+			period: 'Mar 2026 – Dec 2026',
+			location: 'Australia',
+			employmentType: 'Contractor',
+			highlights: [
+				'Built the intake system from scratch using Microsoft Power Automate to process submissions and save them to a SharePoint list that served as the single source of truth for intake records.',
+				'Developed a custom application with a dedicated interface for the company’s intake workflow.',
+				'Migrated the company’s websites from their previous server to a new hosting environment.',
+				'Built a subscription email system to manage subscribers and send mailings without relying on a marketing automation platform.',
+			],
+		},
+		{
 			employer: 'Secure Line Marketing',
 			logo: '/assets/icons/securelinemarketing.com-192x192.png',
 			role: 'Full Stack Developer',
 			period: 'Jun 2025 – Sep 2026',
-			location: 'Remote',
+			location: 'United States of America',
 			employmentType: 'Full Time',
 			highlights: [
 				'Developed and optimized WordPress marketing websites, improving average page-load time and increasing qualified lead conversions.',
@@ -58,7 +72,7 @@ export const portfolio = {
 			logo: '/assets/icons/smithbrothersmedia.com.au-192x192.jpg',
 			role: 'Full Stack Developer',
 			period: 'Feb 2024 – Apr 2026',
-			location: 'Remote',
+			location: 'Australia',
 			employmentType: 'Part Time',
 			highlights: [
 				'Developed custom themes using Roots/Bedrock and Roots/Sage for WordPress websites with embedded custom solutions.',
